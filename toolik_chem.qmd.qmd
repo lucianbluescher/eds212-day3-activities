@@ -1,0 +1,30 @@
+---
+title: "toolik_chem.qmd"
+format: html
+editor: visual
+---
+
+```{r}
+library(tidyverse)
+library(here)
+library(janitor)
+
+toolik_biochem <- read_csv("2011_Kling_Akchem.csv", na = c(".", "0")) |> 
+clean_names()
+
+
+inlet_biochem<- toolik_biochem %>% 
+      select(p_h, doc_u_m, tdn_u_m)
+
+mean_inlet_biochem <- vector(mode = "numeric", length = ncol(inlet_biochem))
+
+for (i in seq_along(inlet_biochem)) {
+  mean_val <- mean(inlet_biochem[[i]], na.rm = TRUE)
+  mean_inlet_biochem[[i]] <- mean_val
+}
+  mean_inlet_biochem
+  
+  apply(X = inlet_biochem, MARGIN = 2, FUN = mean, na.rm = TRUE)
+  
+  map(.x = inlet_biochem, .f = mean, na.rm = TRUE)
+```
